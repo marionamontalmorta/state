@@ -24,6 +24,14 @@ public class InReviewState implements DocumentState {
         throw new IllegalStateException("Cannot unpublish an In review document");    }
 
     @Override
+    public void archive(Document document ) {
+        throw new IllegalStateException("Cannot archive an In review document");    }
+
+    @Override
+    public void restore(Document document ) {
+        throw new IllegalStateException("Cannot restore an In review document");    }
+
+    @Override
     public DocumentStatus getStatus() {
         return DocumentStatus.IN_REVIEW;
     }

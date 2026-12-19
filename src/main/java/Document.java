@@ -36,13 +36,21 @@ public class Document {
         state.edit(this,content);
     }
 
+    public void archive() {
+        state.archive(this);
+    }
+
+    public void restore() {
+        state.restore(this);
+    }
+
     public DocumentStatus getStatus() {
         return state.getStatus();
     }
 
     void setState(DocumentState state){
         this.state = state;
-    };
+    }
 
     void setContent(String content){
         this.content = content;

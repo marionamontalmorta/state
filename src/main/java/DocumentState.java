@@ -4,5 +4,7 @@ public interface DocumentState {
     void approve(Document document);
     void reject(Document document);
     void unpublish(Document document);
+    void archive(Document document);
+    void restore(Document document);
     DocumentStatus getStatus();
 }

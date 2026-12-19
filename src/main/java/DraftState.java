@@ -25,6 +25,14 @@ public class DraftState implements DocumentState {
         throw new IllegalStateException("Cannot unpublish a draft");    }
 
     @Override
+    public void archive(Document document ) {
+        throw new IllegalStateException("Cannot archive a draft");    }
+
+    @Override
+    public void restore(Document document ) {
+        throw new IllegalStateException("Cannot restore a draft");    }
+
+    @Override
     public DocumentStatus getStatus() {
         return DocumentStatus.DRAFT;
     }

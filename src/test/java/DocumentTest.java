@@ -54,6 +54,24 @@ class DocumentTest {
         assertEquals("Original", doc.getContent());
     }
 
+    @Test
+    void archiveInDraftFails() {
+        Document doc = new Document("Title", "Original");
+        assertThrows(IllegalStateException.class, () -> doc.archive());
+        assertEquals(DocumentStatus.DRAFT, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void restoreInDraftFails() {
+        Document doc = new Document("Title", "Original");
+        assertThrows(IllegalStateException.class, () -> doc.restore());
+        assertEquals(DocumentStatus.DRAFT, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
     private Document inReviewDocument() {
         Document doc = new Document("Title", "Original");
         doc.submit();
@@ -100,6 +118,24 @@ class DocumentTest {
     void unpublishInReviewFails() {
         Document doc = inReviewDocument();
         assertThrows(IllegalStateException.class, () -> doc.unpublish());
+        assertEquals(DocumentStatus.IN_REVIEW, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void archiveInReviewFails() {
+        Document doc = inReviewDocument();
+        assertThrows(IllegalStateException.class, () -> doc.archive());
+        assertEquals(DocumentStatus.IN_REVIEW, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void restoreInReviewFails() {
+        Document doc = inReviewDocument();
+        assertThrows(IllegalStateException.class, () -> doc.restore());
         assertEquals(DocumentStatus.IN_REVIEW, doc.getStatus());
         assertEquals("Title", doc.getTitle());
         assertEquals("Original", doc.getContent());
@@ -158,6 +194,24 @@ class DocumentTest {
     }
 
     @Test
+    void archivePublishedMovesToArchived() {
+        Document doc = publishedDocument();
+        doc.archive();
+        assertEquals(DocumentStatus.ARCHIVED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void restorePublishedFails() {
+        Document doc = publishedDocument();
+        assertThrows(IllegalStateException.class, () -> doc.restore());
+        assertEquals(DocumentStatus.PUBLISHED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
     void fullPublishingCycleWithRejection() {
         Document doc = new Document("Title", "Version 1");
         assertEquals(DocumentStatus.DRAFT, doc.getStatus());
@@ -207,5 +261,76 @@ class DocumentTest {
         assertEquals(DocumentStatus.DRAFT, doc2.getStatus());
         assertEquals("Title 2", doc2.getTitle());
         assertEquals("Original", doc2.getContent());
+    }
+
+    private Document archivedDocument() {
+        Document doc = new Document("Title", "Original");
+        doc.submit();
+        doc.approve();
+        doc.archive();
+        return doc;
+    }
+
+    @Test
+    void editArchivedFails() {
+        Document doc = archivedDocument();
+        assertThrows(IllegalStateException.class, () -> doc.edit("New text"));
+        assertEquals(DocumentStatus.ARCHIVED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void submitArchivedFails() {
+        Document doc = archivedDocument();
+        assertThrows(IllegalStateException.class, () -> doc.submit());
+        assertEquals(DocumentStatus.ARCHIVED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void approveArchivedFails() {
+        Document doc = archivedDocument();
+        assertThrows(IllegalStateException.class, () -> doc.approve());
+        assertEquals(DocumentStatus.ARCHIVED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void rejectArchivedFails() {
+        Document doc = archivedDocument();
+        assertThrows(IllegalStateException.class, () -> doc.reject());
+        assertEquals(DocumentStatus.ARCHIVED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void unpublishArchivedFails() {
+        Document doc = archivedDocument();
+        assertThrows(IllegalStateException.class, () -> doc.unpublish());
+        assertEquals(DocumentStatus.ARCHIVED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void archiveArchivedFails() {
+        Document doc = archivedDocument();
+        assertThrows(IllegalStateException.class, () -> doc.archive());
+        assertEquals(DocumentStatus.ARCHIVED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
+    }
+
+    @Test
+    void restoreArchivedMovesToPublished() {
+        Document doc = archivedDocument();
+        doc.restore();
+        assertEquals(DocumentStatus.PUBLISHED, doc.getStatus());
+        assertEquals("Title", doc.getTitle());
+        assertEquals("Original", doc.getContent());
     }
 }

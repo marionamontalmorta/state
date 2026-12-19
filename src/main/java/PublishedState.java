@@ -25,6 +25,13 @@ public class PublishedState implements DocumentState {
     }
 
     @Override
+    public void archive(Document document ) {document.setState(new ArchivedState());}
+
+    @Override
+    public void restore(Document document ) {
+        throw new IllegalStateException("Cannot restore a published document");    }
+
+    @Override
     public DocumentStatus getStatus() {
         return DocumentStatus.PUBLISHED;
     }
