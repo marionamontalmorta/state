@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" pages="2">
   <diagram name="Diagrama de classes" id="cls">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -77,7 +77,7 @@
           <mxGeometry y="198" width="380" height="26" as="geometry" />
         </mxCell>
         <mxCell id="c26" value="«ConcreteState»&lt;br&gt;&lt;b&gt;DraftState&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="420" y="400" width="380" height="208" as="geometry" />
+          <mxGeometry x="420" y="420" width="380" height="208" as="geometry" />
         </mxCell>
         <mxCell id="c27" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c26">
           <mxGeometry y="44" width="380" height="8" as="geometry" />
@@ -101,7 +101,7 @@
           <mxGeometry y="182" width="380" height="26" as="geometry" />
         </mxCell>
         <mxCell id="c34" value="«ConcreteState»&lt;br&gt;&lt;b&gt;InReviewState&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="830" y="400" width="380" height="208" as="geometry" />
+          <mxGeometry x="830" y="420" width="380" height="208" as="geometry" />
         </mxCell>
         <mxCell id="c35" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c34">
           <mxGeometry y="44" width="380" height="8" as="geometry" />
@@ -125,7 +125,7 @@
           <mxGeometry y="182" width="380" height="26" as="geometry" />
         </mxCell>
         <mxCell id="c42" value="«ConcreteState»&lt;br&gt;&lt;b&gt;PublishedState&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="1240" y="400" width="380" height="208" as="geometry" />
+          <mxGeometry x="1240" y="420" width="380" height="208" as="geometry" />
         </mxCell>
         <mxCell id="c43" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="c42">
           <mxGeometry y="44" width="380" height="8" as="geometry" />
@@ -149,7 +149,7 @@
           <mxGeometry y="182" width="380" height="26" as="geometry" />
         </mxCell>
         <mxCell id="c50" value="«enumeration»&lt;br&gt;&lt;b&gt;DocumentStatus&lt;/b&gt;" style="swimlane;fontStyle=0;html=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=60;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="80" y="560" width="250" height="146" as="geometry" />
+          <mxGeometry x="80" y="620" width="250" height="146" as="geometry" />
         </mxCell>
         <mxCell id="c51" value="DRAFT" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;fontColor=#000000;" vertex="1" parent="c50">
           <mxGeometry y="60" width="250" height="26" as="geometry" />
@@ -188,7 +188,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="Diagrama de transicions" id="sm">
-    <mxGraphModel dx="903" dy="538" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="900" dy="690" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />

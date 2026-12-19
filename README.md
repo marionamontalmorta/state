@@ -56,7 +56,7 @@ state/
 
 ## Requirements
 
-- Java 11 or later
+- Java 17 or later
 - Maven
 
 ## How to run
